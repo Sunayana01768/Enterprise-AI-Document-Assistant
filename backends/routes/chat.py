@@ -1,13 +1,28 @@
 from fastapi import APIRouter
-from models.chat_request import ChatRequest
 
-router = APIRouter()
+from models.chat_request import (
+    ChatRequest
+)
+
+from services.rag_service import (
+    RagService
+)
+
+router = APIRouter(
+    prefix="/api",
+    tags=["Chat"]
+)
+
+rag_service = RagService()
 
 @router.post("/chat")
-def chat(
+
+def ask_question(
         request: ChatRequest
 ):
-    return {
-        "question": request.question,
-        "answer": f"AI response for: {request.question}"
-    }
+
+    response = rag_service.generate_answer(
+        request.question
+    )
+
+    return response
