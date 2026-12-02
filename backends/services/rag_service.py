@@ -1,11 +1,14 @@
 class RagService:
 
-    def ask_question(
+    def generate_answer(
             self,
             question: str
     ):
 
         return {
             "answer":
-            f"Generated answer for {question}"
+            f"Generated answer for: {question}",
+
+            "source":
+            "sample-document.pdf"
         }
