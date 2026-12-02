@@ -1,26 +1,29 @@
 import os
+from fastapi import UploadFile
 
-UPLOAD_DIRECTORY = "uploads"
+UPLOAD_FOLDER = "uploads"
 
 os.makedirs(
-    UPLOAD_DIRECTORY,
+    UPLOAD_FOLDER,
     exist_ok=True
 )
 
-def save_file(
-        file_name: str,
-        content: bytes
+async def save_uploaded_file(
+        file: UploadFile
 ):
 
     file_path = os.path.join(
-        UPLOAD_DIRECTORY,
-        file_name
+        UPLOAD_FOLDER,
+        file.filename
     )
 
     with open(
             file_path,
             "wb"
-    ) as file:
-        file.write(content)
+    ) as buffer:
+
+        content = await file.read()
+
+        buffer.write(content)
 
     return file_path
